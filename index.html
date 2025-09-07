@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Karma - Portfólio de Impressão</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        :root {
+            --vinho: #8B0000;
+            --vinho-escuro: #660000;
+            --vinho-claro: #A52A2A;
+            --preto: #000000;
+            --preto-cinza: #1A1A1A;
+            --cinza-escuro: #2A2A2A;
+            --cinza: #444444;
+            --branco: #FFFFFF;
+            --texto: #F0F0F0;
+        }
+        
+        body {
+            background-color: var(--preto);
+            color: var(--texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background-color: var(--preto-cinza);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            height: 25px;
+            width: auto;
+        }
+        
+        nav {
+            display: flex;
+            gap: 15px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            padding: 5px;
+        }
+        
+        nav a:hover {
+            color: var(--vinho);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--texto);
+            background: none;
+            border: none;
+        }
+        
+        /* Hero Section com Vídeo */
+        .hero {
+            position: relative;
+            height: 100vh;
+            max-height: 800px;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--branco);
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--vinho);
+            color: var(--branco);
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--vinho-escuro);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Seções gerais */
+        .section {
+            padding: 70px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--texto);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--vinho);
+            margin: 15px auto 0;
+        }
+        
+        .section-title p {
+            color: var(--cinza);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .service-card {
+            background: var(--preto-cinza);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s;
+            border: 1px solid var(--cinza-escuro);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .service-img {
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--texto);
+            font-size: 1.3rem;
+        }
+        
+        .service-content p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* Portfólio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 240px;
+            background: var(--preto-cinza);
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-overlay h3 {
+            color: var(--branco);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .portfolio-overlay a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid var(--branco);
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .portfolio-overlay a:hover {
+            background: var(--branco);
+            color: var(--vinho);
+        }
+        
+        /* Equipe */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            text-align: center;
+            background: var(--preto-cinza);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--cinza-escuro);
+        }
+        
+        .team-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .team-info {
+            padding: 20px;
+        }
+        
+        .team-info h3 {
+            margin-bottom: 5px;
+            color: var(--texto);
+            font-size: 1.3rem;
+        }
+        
+        .team-info p {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: var(--texto);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--vinho);
+        }
+        
+        /* Contato */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-info, .contact-form {
+            background: var(--preto-cinza);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--cinza-escuro);
+        }
+        
+        .contact-info h3, .contact-form h3 {
+            margin-bottom: 25px;
+            color: var(--texto);
+            font-size: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--vinho);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--branco);
+            font-size: 1.2rem;
+        }
+        
+        .contact-details h4 {
+            color: var(--texto);
+            margin-bottom: 5px;
+        }
+        
+        .contact-details p {
+            color: #aaa;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--texto);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background: var(--cinza-escuro);
+            border: 1px solid var(--cinza);
+            border-radius: 8px;
+            font-size: 1rem;
+            color: var(--texto);
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--vinho);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Galeria de Fotos */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--preto-cinza);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Marketing Digital */
+        .marketing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .marketing-card {
+            background: var(--preto-cinza);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            border: 1px solid var(--cinza-escuro);
+        }
+        
+        .marketing-icon {
+            font-size: 2.5rem;
+            color: var(--vinho);
+            margin-bottom: 20px;
+        }
+        
+        .marketing-card h3 {
+            margin-bottom: 15px;
+            color: var(--texto);
+            font-size: 1.3rem;
+        }
+        
+        .marketing-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--preto-cinza);
+            color: var(--texto);
+            padding: 50px 0 20px;
+            border-top: 1px solid var(--cinza-escuro);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            height: 40px;
+            margin-bottom: 15px;
+            filter: brightness(0) invert(1);
+        }
+        
+        .footer-about p {
+            color: #aaa;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social a {
+            color: var(--texto);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-social a:hover {
+            color: var(--vinho);
+        }
+        
+        .footer-links h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--texto);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--vinho);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--cinza-escuro);
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--preto-cinza);
+            z-index: 1000;
+            padding: 80px 30px 30px;
+            transition: right 0.3s ease;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+        }
+        
+        .mobile-nav.active {
+            right: 0;
+        }
+        
+        .mobile-nav a {
+            display: block;
+            padding: 15px 0;
+            color: var(--texto);
+            text-decoration: none;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--cinza-escuro);
+            transition: color 0.3s;
+        }
+        
+        .mobile-nav a:hover {
+            color: var(--vinho);
+        }
+        
+        .close-menu {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--texto);
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Responsividade para Mobile */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .hero {
+                height: 90vh;
+                min-height: 500px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .services-grid, 
+            .portfolio-grid, 
+            .team-grid, 
+            .gallery-grid,
+            .marketing-grid,
+            .contact-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .portfolio-item {
+                height: 200px;
+            }
+            
+            .service-img {
+                height: 160px;
+            }
+            
+            .team-img {
+                height: 220px;
+            }
+            
+            .gallery-item {
+                height: 150px;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 20px;
+            }
+            
+            .footer-content {
+                gap: 30px;
+            }
+        }
+        
+        /* Ajustes para iOS */
+        @supports (-webkit-touch-callout: none) {
+            .hero {
+                height: -webkit-fill-available;
+                min-height: -webkit-fill-available;
+            }
+        }
+        
+        /* Melhorias de acessibilidade para mobile */
+        @media (max-width: 480px) {
+            .btn {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.6rem;
+            }
+            
+            .section-title p {
+                font-size: 0.95rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <img src="Fotos/OmniaA.jpg" alt="Logo Karma" class="logo">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <a href="#inicio">Início</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#portfolio">Portfólio</a>
+                <a href="#equipe">Equipe</a>
+                <a href="#fotos">Nossas Fotos</a>
+                <a href="#marketing">Marketing Digital</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="close-menu" id="closeMenu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#fotos">Nossas Fotos</a>
+        <a href="#marketing">Marketing Digital</a>
+        <a href="#contato">Contato</a>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section com Vídeo -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+        <video autoplay muted loop playsinline class="hero-video" poster="img/poster.jpg">
+            <source src="Videos/fundo2.mp4" type="video/mp4">
+            Seu navegador não suporta vídeos HTML5.
+        </video>
+        <div class="hero-content">
+            <h1>Olá, nós somos o Omania Prod</h1>
+            <p>Somos especialistas em soluções de impressão de alta qualidade, transformando ideias em materiais tangíveis que impressionam e comunicam effectively.</p>
+            <a href="#contato" class="btn">Entre em Contato</a>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Serviços</h2>
+                <p>Oferecemos uma gama completa de serviços de impressão e design</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="Fotos/OmniaBv.png" alt="Design Gráfico">
+                    </div>
+                    <div class="service-content">
+                        <h3>Design Gráfico</h3>
+                        <p>Criação de layouts criativos e profissionais para materiais impressos e digitais.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="Fotos/OmniaA.jpg" alt="Impressão Offset">
+                    </div>
+                    <div class="service-content">
+                        <h3>Impressão Offset</h3>
+                        <p>Produção em grande escala com qualidade superior e cores vibrantes.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="Fotos/OmniaBv.png" alt="Impressão Digital">
+                    </div>
+                    <div class="service-content">
+                        <h3>Impressão Digital</h3>
+                        <p>Tecnologia de ponta para projetos de menor tiragem com entrega rápida.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="Fotos/OmniaA.jpg" alt="Acabamentos">
+                    </div>
+                    <div class="service-content">
+                        <h3>Acabamentos Especiais</h3>
+                        <p>Laminação, verniz, corte especial e outros acabamentos para valorizar seu material.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portfólio</h2>
+                <p>Conheça alguns dos nossos trabalhos realizados</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="Fotos/OmniaBv.png" alt="Projeto 1">
+                    <div class="portfolio-overlay">
+                        <h3>Cartaz Promocional</h3>
+                        <a href="#">Ver Projeto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="Fotos/OmniaA.jpg" alt="Projeto 2">
+                    <div class="portfolio-overlay">
+                        <h3>Embalagem Personalizada</h3>
+                        <a href="#">Ver Projeto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="Fotos/OmniaBv.png" alt="Projeto 3">
+                    <div class="portfolio-overlay">
+                        <h3>Livro Ilustrado</h3>
+                        <a href="#">Ver Projeto</a>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="Fotos/OmniaA.jpg" alt="Projeto 4">
+                    <div class="portfolio-overlay">
+                        <h3>Catálogo Comercial</h3>
+                        <a href="#">Ver Projeto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipe -->
+    <section id="equipe" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossa Equipe</h2>
+                <p>Profissionais qualificados para entregar o melhor resultado</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://placehold.co/400x500/333/white?text=Designer" alt="Designer">
+                    </div>
+                    <div class="team-info">
+                        <h3>Carlos Silva</h3>
+                        <p>Designer Gráfico</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-behance"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://placehold.co/400x500/333/white?text=Fotógrafo" alt="Fotógrafo">
+                    </div>
+                    <div class="team-info">
+                        <h3>Ana Santos</h3>
+                        <p>Fotógrafa</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-500px"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-img">
+                        <img src="https://placehold.co/400x500/333/white?text=Drone" alt="Piloto de Drone">
+                    </div>
+                    <div class="team-info">
+                        <h3>Bruno Oliveira</h3>
+                        <p>Piloto de Drone</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nossas Fotos -->
+    <section id="fotos" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossas Fotos</h2>
+                <p>Álbum com imagens selecionadas dos nossos trabalhos</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="Fotos/Foto bruno 1.png" alt="Foto 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="Fotos/Foto bruno 2.png" alt="Foto 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="Fotos/Foto bruno 3.png" alt="Foto 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="Fotos/foto bruno 4.png" alt="Foto 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="Fotos/Foto bruno 5.png" alt="Foto 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="Fotos/foto bruno 6.png" alt="Foto 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="Fotos/Foto bruno 7.png" alt="Foto 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="Fotos/Foto bruno 8.png" alt="Foto 8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketing Digital -->
+    <section id="marketing" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Marketing Digital</h2>
+                <p>Estratégias digitais para ampliar o alcance da sua marca</p>
+            </div>
+            <div class="marketing-grid">
+                <div class="marketing-card">
+                    <div class="marketing-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Gestão de redes sociais com conteúdo estratégico e engajamento direto com o público.</p>
+                </div>
+                <div class="marketing-card">
+                    <div class="marketing-icon">
+                        <i class="fab fa-facebook"></i>
+                    </div>
+                    <h3>Facebook</h3>
+                    <p>Criação e gestão de páginas empresariais e campanhas publicitárias segmentadas.</p>
+                </div>
+                <div class="marketing-card">
+                    <div class="marketing-icon">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <h3>Google Ads</h3>
+                    <p>Campanhas de links patrocinados para aumentar a visibilidade da sua marca.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contato</h2>
+                <p>Entre em contato conosco para orçamentos e mais informações</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Nossos Canais</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telefone</h4>
+                            <p>(11) 99999-9999</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p>(11) 99999-9999</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>E-mail</h4>
+                            <p>contato@karma.com.br</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Endereço</h4>
+                            <p>Rua Exemplo, 123 - São Paulo, SP</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Envie uma Mensagem</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nome</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefone</label>
+                            <input type="tel" id="phone">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem</label>
+                            <textarea id="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <img src="img/OmniaBv.png" alt="Logo Karma" class="footer-logo">
+                    <p>Especialistas em soluções de impressão de alta qualidade e estratégias de marketing digital.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#portfolio">Portfólio</a></li>
+                        <li><a href="#equipe">Equipe</a></li>
+                        <li><a href="#fotos">Nossas Fotos</a></li>
+                        <li><a href="#marketing">Marketing Digital</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Serviços</h3>
+                    <ul>
+                        <li><a href="#">Design Gráfico</a></li>
+                        <li><a href="#">Impressão Offset</a></li>
+                        <li><a href="#">Impressão Digital</a></li>
+                        <li><a href="#">Acabamentos</a></li>
+                        <li><a href="#">Fotografia</a></li>
+                        <li><a href="#">Filmagem com Drone</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Karma. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        const overlay = document.getElementById('overlay');
+        const closeMenu = document.getElementById('closeMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            mobileNav.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        
+        function closeMobileMenu() {
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        closeMenu.addEventListener('click', closeMobileMenu);
+        overlay.addEventListener('click', closeMobileMenu);
+        
+        // Fechar menu ao clicar em um link
+        const mobileLinks = document.querySelectorAll('.mobile-nav a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+        
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Fechar menu mobile se estiver aberto
+                    closeMobileMenu();
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Prevenir zoom em inputs em iOS
+        document.addEventListener('touchstart', function(event) {
+            if (event.touches.length > 1) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+        
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Ajustar altura do vídeo hero em dispositivos móveis
+        function adjustHeroHeight() {
+            const hero = document.querySelector('.hero');
+            if (window.innerWidth < 768) {
+                hero.style.height = window.innerHeight + 'px';
+            } else {
+                hero.style.height = '';
+            }
+        }
+        
+        window.addEventListener('resize', adjustHeroHeight);
+        window.addEventListener('load', adjustHeroHeight);
+    </script>
+</body>
+</html>
+
+class="container header-content"
